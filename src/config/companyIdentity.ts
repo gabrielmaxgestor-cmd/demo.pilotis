@@ -1,14 +1,5 @@
-import { createContext, useContext, type ReactNode } from 'react';
+/** Na demonstração há uma única sessão fictícia, sempre no papel de sócio. */
 import type { ActorRole } from '../types/pilotis';
 
-const ActorContext = createContext<ActorRole | null>(null);
-
-export function ActorProvider({ actor, children }: { actor: ActorRole; children: ReactNode }) {
-  return <ActorContext.Provider value={actor}>{children}</ActorContext.Provider>;
-}
-
-export function useActor() {
-  const actor = useContext(ActorContext);
-  if (!actor) throw new Error('Entre na sua conta para registrar.');
-  return actor;
-}
+export function companyRole(_email?: string | null): ActorRole | null { return 'Sócio'; }
+export function companyOwner(identity: { uid: string }) { return identity.uid; }
