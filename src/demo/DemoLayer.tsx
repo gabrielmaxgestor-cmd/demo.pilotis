@@ -95,13 +95,13 @@ function TourCard({ index, onIndex, onClose }: { index: number; onIndex: (next: 
 
   useEffect(() => { setMinimized(false); }, [index]);
 
-  const shell = 'no-print fixed z-[65] overflow-hidden rounded-2xl border text-white shadow-2xl bottom-[76px] left-3 right-3 md:bottom-5 md:left-auto md:right-5 md:w-[400px]';
+  const shell = 'no-print fixed z-[65] overflow-hidden rounded-2xl border text-white shadow-2xl bottom-3 left-3 right-3 md:bottom-5 md:left-auto md:right-5 md:w-[400px]';
   const style: CSSProperties = { background: GRAPHITE, borderColor: '#00FF6644' };
 
   if (minimized) {
     return (
       <button type="button" onClick={() => setMinimized(false)} style={{ ...style, ...display }}
-        className="no-print fixed bottom-[76px] right-3 z-[65] inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold text-white shadow-2xl md:bottom-5 md:right-5">
+        className="no-print fixed bottom-3 right-3 z-[65] inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold text-white shadow-2xl md:bottom-5 md:right-5">
         <Compass className="h-4 w-4" style={{ color: GREEN }} aria-hidden="true" />Tour · {Math.min(index + 1, total)}/{total}
       </button>
     );
